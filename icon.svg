@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#0b0d10"/>
+  <!-- Downward weight trend line -->
+  <polyline
+    points="80,160 170,210 260,260 350,310 430,360"
+    fill="none"
+    stroke="#5ad17e"
+    stroke-width="20"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Data points -->
+  <circle cx="80"  cy="160" r="14" fill="#5ad17e"/>
+  <circle cx="170" cy="210" r="14" fill="#5ad17e"/>
+  <circle cx="260" cy="260" r="14" fill="#5ad17e"/>
+  <circle cx="350" cy="310" r="14" fill="#5ad17e"/>
+  <circle cx="430" cy="360" r="14" fill="#5ad17e"/>
+  <!-- Baseline -->
+  <line x1="64" y1="430" x2="448" y2="430" stroke="#262b33" stroke-width="6" stroke-linecap="round"/>
+</svg>

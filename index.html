@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0d10" />
+  <meta name="description" content="Minimal personal weight tracker. Local-first PWA. Just your weight, nothing else." />
+  <title>caltrack — weight tracker</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="app">
+    <header class="topbar">
+      <h1>caltrack</h1>
+      <div class="topbar-actions">
+        <button id="btn-import" class="icon-btn" title="Import JSON" aria-label="Import">↥</button>
+        <button id="btn-export-json" class="icon-btn" title="Export JSON" aria-label="Export JSON">↧</button>
+        <button id="btn-export-csv" class="icon-btn" title="Export CSV" aria-label="Export CSV">CSV</button>
+      </div>
+    </header>
+
+    <!-- Dashboard: at-a-glance numbers -->
+    <section class="dashboard" aria-label="Stats">
+      <div class="card">
+        <div class="card-label">Current</div>
+        <div class="card-value" id="stat-current">—</div>
+        <div class="card-sub" id="stat-current-date"></div>
+      </div>
+      <div class="card">
+        <div class="card-label">7d avg</div>
+        <div class="card-value" id="stat-avg">—</div>
+        <div class="card-sub">kg</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Trend</div>
+        <div class="card-value" id="stat-trend">—</div>
+        <div class="card-sub" id="stat-trend-sub">7-day</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Δ vs 7d ago</div>
+        <div class="card-value" id="stat-delta">—</div>
+        <div class="card-sub">kg</div>
+      </div>
+    </section>
+
+    <!-- One-screen input form -->
+    <section class="entry">
+      <form id="entry-form" autocomplete="off">
+        <div class="row weight-row">
+          <input
+            id="f-weight"
+            type="number"
+            inputmode="decimal"
+            step="0.1"
+            min="20"
+            max="400"
+            placeholder="Weight (kg)"
+            required
+            aria-label="Weight in kilograms"
+          />
+          <button id="btn-save" type="submit" class="primary">Save</button>
+        </div>
+
+        <details class="more">
+          <summary>Date / note</summary>
+          <div class="row">
+            <input id="f-date" type="datetime-local" aria-label="Date and time" />
+          </div>
+          <div class="row">
+            <input id="f-note" type="text" maxlength="120" placeholder="Note (optional)" aria-label="Note" />
+          </div>
+        </details>
+      </form>
+    </section>
+
+    <!-- Chart -->
+    <section class="chart-wrap">
+      <div class="chart-controls">
+        <label class="check">
+          <input id="toggle-smooth" type="checkbox" checked />
+          <span>Smoothed (7d MA)</span>
+        </label>
+        <label class="check">
+          <input id="toggle-raw" type="checkbox" checked />
+          <span>Raw</span>
+        </label>
+        <label class="check">
+          <input id="toggle-pred" type="checkbox" />
+          <span>Trend line</span>
+        </label>
+      </div>
+      <div id="chart" class="chart" role="img" aria-label="Weight chart"></div>
+      <div id="chart-empty" class="chart-empty">No entries yet — log your first weight above.</div>
+    </section>
+
+    <!-- Recent entries -->
+    <section class="entries-list">
+      <h2>Recent</h2>
+      <ul id="entry-list"></ul>
+    </section>
+
+    <footer class="footer">
+      <span id="entry-count">0 entries</span>
+      <button id="btn-wipe" class="link-btn danger">Erase all</button>
+    </footer>
+  </main>
+
+  <input id="file-input" type="file" accept="application/json" hidden />
+
+  <script src="app.js"></script>
+</body>
+</html>
